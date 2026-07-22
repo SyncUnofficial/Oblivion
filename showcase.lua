@@ -1,0 +1,122 @@
+local Oblivion = loadstring(game:HttpGet("https://raw.githubusercontent.com/SyncUnofficial/Oblivion/main/source.lua"))()
+
+local UI = Oblivion.Window({
+	title = "Oblivion B4",
+	icon = "waves",
+	watermarkText = "Oblivion client V7.6",
+	watermarkServer = "sync.gg",
+	keybind = Enum.KeyCode.RightShift,
+})
+
+local Combat = UI.Category("Combat", { icon = "swords" })
+local Render = UI.Category("Render", { icon = "monitor" })
+local Utility = UI.Category("Utility", { icon = "wrench" })
+local World = UI.Category("World", { icon = "globe" })
+UI.Category("Friends", { icon = "users" })
+UI.Category("Profiles", { icon = "user" })
+UI.Category("Macros", { icon = "keyboard" })
+
+local KillAura = Combat.Module("KillAura", { flag = "killaura" })
+KillAura.Toggle({ text = "Through walls", flag = "killaura_walls" })
+KillAura.Slider({ text = "Range", min = 3, max = 6, default = 5.9, step = 0.1, flag = "killaura_range" })
+KillAura.Slider({ text = "CPS", min = 1, max = 20, default = 1, flag = "killaura_cps" })
+KillAura.Dropdown({ text = "Priority", options = { "Distance", "Health", "Angle", "Random" }, default = "Angle", flag = "killaura_priority" })
+KillAura.Toggle({ text = "Auto block", default = true, flag = "killaura_autoblock" })
+KillAura.Slider({ text = "Rotation speed", min = 10, max = 100, default = 100, flag = "killaura_rotspeed" })
+KillAura.Toggle({ text = "Legit mode", flag = "killaura_legit" })
+
+local AimAssist = Combat.Module("AimAssist", { flag = "aimassist" })
+AimAssist.Slider({ text = "Strength", min = 0, max = 100, default = 100, step = 0.5, flag = "aim_strength" })
+AimAssist.Slider({ text = "Horizontal speed", min = 0, max = 100, default = 94, flag = "aim_hspeed" })
+AimAssist.Slider({ text = "Vertical speed", min = 0, max = 100, default = 0, flag = "aim_vspeed" })
+AimAssist.Toggle({ text = "Only on click", flag = "aim_onclick" })
+AimAssist.RangeSlider({ text = "FOV range", min = 1, max = 180, defaultMin = 1, defaultMax = 27.1, step = 0.1, flag = "aim_fov" })
+AimAssist.Toggle({ text = "Team check", default = true, flag = "aim_team" })
+
+Combat.Module("Reach", { flag = "reach" }).Slider({ text = "Distance", min = 3, max = 6, default = 3.2, step = 0.1, flag = "reach_dist" })
+Combat.Module("Velocity", { flag = "velocity" }).Slider({ text = "Percent", min = 0, max = 100, default = 80, flag = "velocity_pct" })
+local TriggerBot = Combat.Module("TriggerBot", { flag = "triggerbot" })
+TriggerBot.Slider({ text = "Delay", min = 0, max = 500, default = 120, flag = "trigger_delay" })
+Combat.Module("AutoClicker", { flag = "autoclicker" }).Slider({ text = "CPS", min = 1, max = 20, default = 12, flag = "clicker_cps" })
+Combat.Module("AntiBot", { flag = "antibot" })
+Combat.Module("HitSelect", { flag = "hitselect" })
+Combat.Module("BlockHit", { flag = "blockhit" })
+
+local ESP = Render.Module("ESP", { flag = "esp" })
+ESP.Toggle({ text = "Box ESP", flag = "esp_box" })
+ESP.Toggle({ text = "Health bar", flag = "esp_health" })
+ESP.Toggle({ text = "Armor bar", flag = "esp_armor" })
+ESP.Toggle({ text = "Name tags", flag = "esp_names" })
+ESP.Slider({ text = "Max distance", min = 16, max = 256, default = 63.9, step = 0.1, flag = "esp_dist" })
+ESP.Toggle({ text = "Show invisible", flag = "esp_invis" })
+ESP.ColorSlider({ text = "ESP color", default = Color3.fromRGB(0, 255, 0), flag = "esp_color" })
+
+local Tracers = Render.Module("Tracers", { flag = "tracers" })
+Tracers.Dropdown({ text = "Target mode", options = { "Players", "Entities", "Both" }, default = "Both", flag = "tracer_target" })
+Tracers.Dropdown({ text = "Tracer style", options = { "Line", "Beam", "Curve" }, default = "Beam", flag = "tracer_style" })
+Tracers.Slider({ text = "Thickness", min = 1, max = 10, default = 5, step = 0.1, flag = "tracer_thick" })
+Tracers.Toggle({ text = "Distance based color", default = true, flag = "tracer_distcolor" })
+Tracers.ColorSlider({ text = "Tracer color", default = Color3.fromRGB(240, 0, 255), flag = "tracer_color" })
+
+local ChestESP = Render.Module("ChestESP", { flag = "chestesp" })
+ChestESP.Toggle({ text = "Show items", default = true, flag = "chest_items" })
+ChestESP.Slider({ text = "Render distance", min = 16, max = 128, default = 128, step = 0.1, flag = "chest_dist" })
+ChestESP.Toggle({ text = "Glow effect", flag = "chest_glow" })
+ChestESP.ColorSlider({ text = "Chest color", default = Color3.fromRGB(255, 127, 0), flag = "chest_color" })
+ChestESP.ColorSlider({ text = "Ender chest color", default = Color3.fromRGB(127, 0, 255), flag = "chest_ecolor" })
+
+Render.Module("X-Ray", { flag = "xray" })
+local Chams = Render.Module("Chams", { flag = "chams" })
+Chams.Dropdown({ text = "Chams mode", options = { "Normal", "Wireframe", "Flat" }, default = "Wireframe", flag = "chams_mode" })
+Chams.Toggle({ text = "Through walls", flag = "chams_walls" })
+Chams.ColorSlider({ text = "Player color", default = Color3.fromRGB(4, 0, 255), flag = "chams_player" })
+Chams.ColorSlider({ text = "Enemy color", default = Color3.fromRGB(255, 0, 0), flag = "chams_enemy" })
+Render.Module("NameTags", { flag = "nametags" })
+Render.Module("ItemESP", { flag = "itemesp" })
+Render.Module("StorageESP", { flag = "storageesp" })
+
+Utility.Module("Fly", { flag = "fly" }).Slider({ text = "Speed", min = 1, max = 10, default = 2, step = 0.1, flag = "fly_speed" })
+local Scaffold = Utility.Module("Scaffold", { flag = "scaffold" })
+Scaffold.Toggle({ text = "Tower mode", default = true, flag = "scaffold_tower" })
+Scaffold.Toggle({ text = "Sprint mode", default = true, flag = "scaffold_sprint" })
+Scaffold.Slider({ text = "Place delay", min = 0, max = 1000, default = 500, flag = "scaffold_delay" })
+Scaffold.Toggle({ text = "Auto switch", default = true, flag = "scaffold_switch" })
+Scaffold.Toggle({ text = "Safe walk", flag = "scaffold_safewalk" })
+Scaffold.Dropdown({ text = "Rotation mode", options = { "None", "Backwards", "Down" }, default = "None", flag = "scaffold_rot" })
+
+Utility.Module("Timer", { flag = "timer" })
+Utility.Module("Blink", { flag = "blink" })
+Utility.Module("Phase", { flag = "phase" })
+Utility.Module("NoFall", { flag = "nofall" })
+
+local AutoArmor = Utility.Module("AutoArmor", { flag = "autoarmor" })
+AutoArmor.Slider({ text = "Delay", min = 0, max = 1000, default = 1000, flag = "armor_delay" })
+AutoArmor.Toggle({ text = "Open inventory", default = true, flag = "armor_inv" })
+AutoArmor.Toggle({ text = "Prefer protection", default = true, flag = "armor_prot" })
+AutoArmor.Toggle({ text = "Keep items", default = true, flag = "armor_keep" })
+AutoArmor.MultiDropdown({ text = "Item priority", options = { "Helmet", "Chestplate", "Leggings", "Boots" }, default = { "Helmet", "Chestplate" }, flag = "armor_priority" })
+
+local BHop = Utility.Module("BHop", { flag = "bhop" })
+BHop.Slider({ text = "Speed", min = 0.5, max = 5, default = 1, step = 0.1, flag = "bhop_speed" })
+BHop.Toggle({ text = "Auto jump", flag = "bhop_autojump" })
+BHop.Toggle({ text = "Strafe", flag = "bhop_strafe" })
+BHop.Slider({ text = "Jump delay", min = 0, max = 500, default = 100, flag = "bhop_delay" })
+BHop.Dropdown({ text = "BHop mode", options = { "Legit", "Blatant" }, default = "Legit", flag = "bhop_mode" })
+
+local FastPlace = Utility.Module("FastPlace", { flag = "fastplace" })
+FastPlace.Slider({ text = "Delay", min = 0, max = 1000, default = 1000, flag = "fastplace_delay" })
+FastPlace.MultiDropdown({ text = "Affected blocks", options = { "Blocks", "Crystals", "TNT", "Fire", "Water", "Lava" }, default = { "Blocks", "Crystals", "TNT" }, flag = "fastplace_blocks" })
+
+Utility.Module("AutoPot", { flag = "autopot" })
+Utility.Module("ChestSteal", { flag = "cheststeal" })
+Utility.Module("Anti-AFK", { flag = "antiafk" })
+Utility.Module("Freecam", { flag = "freecam" })
+Utility.Module("Parkour", { flag = "parkour" })
+
+World.Module("AutoTool", { flag = "autotool" })
+World.Module("Block-In", { flag = "blockin" })
+World.Module("SafeWalk", { flag = "safewalk" })
+World.Module("MLG", { flag = "mlg" })
+World.Module("Sprint", { flag = "sprint" })
+
+Combat.Open()
