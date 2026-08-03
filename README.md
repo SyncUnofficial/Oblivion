@@ -1,9 +1,9 @@
-# Oblivion
+# Leviathan
 
 Windowed client-style UI library for Roblox script executors. Dark panels, one accent color, a sidebar that spawns draggable category windows, and modules that unfold their settings in place.
 
 ```lua
-local Oblivion = loadstring(game:HttpGet("https://raw.githubusercontent.com/SyncUnofficial/Oblivion/main/source.lua"))()
+local Leviathan = loadstring(game:HttpGet("https://raw.githubusercontent.com/SyncUnofficial/Leviathan/main/source.lua"))()
 ```
 
 Run `showcase.lua` to see every element in one menu.
@@ -11,12 +11,12 @@ Run `showcase.lua` to see every element in one menu.
 ## Window
 
 ```lua
-local UI = Oblivion.Window({
-	title = "Oblivion B4",
+local UI = Leviathan.Window({
+	title = "Leviathan B4",
 	icon = "waves",
 	accent = Color3.fromRGB(0, 221, 227),
 	keybind = Enum.KeyCode.RightShift,
-	watermarkText = "Oblivion client V7.6",
+	watermarkText = "Leviathan client V7.6",
 	watermarkServer = "sync.gg",
 	watermark = true,
 })
@@ -71,14 +71,14 @@ Every element except `Button` returns `Set` and `Get`. Callbacks receive the new
 
 ## Flags and configs
 
-Anything with a `flag` lands in `Oblivion.Flags` and is saved by the config system:
+Anything with a `flag` lands in `Leviathan.Flags` and is saved by the config system:
 
 ```lua
 UI.SaveConfig("legit")
 UI.LoadConfig("legit")
 ```
 
-Configs are JSON files in `Oblivion/configs`. Loading a config pushes values back through every element, callbacks included. The built-in Settings window (gear at the bottom of the sidebar) has the menu keybind, accent color, watermark toggle and config save/load. The power icon next to the gear unloads the menu.
+Configs are JSON files in `Leviathan/configs`. Loading a config pushes values back through every element, callbacks included. The built-in Settings window (gear at the bottom of the sidebar) has the menu keybind, accent color, watermark toggle and config save/load. The power icon next to the gear unloads the menu.
 
 ## Search
 

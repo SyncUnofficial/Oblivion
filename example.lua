@@ -1,16 +1,16 @@
-local Oblivion = loadstring(game:HttpGet("https://raw.githubusercontent.com/SyncUnofficial/Oblivion/main/source.lua"))()
+local Leviathan = loadstring(game:HttpGet("https://raw.githubusercontent.com/SyncUnofficial/Leviathan/main/source.lua"))()
 
-local UI = Oblivion.Window({
-	title = "Oblivion B4",
+local UI = Leviathan.Window({
+	title = "Leviathan B4",
 	icon = "waves",
 	accent = Color3.fromRGB(0, 190, 196),
 	keybind = Enum.KeyCode.RightShift,
-	watermarkText = "Oblivion client V7.6",
+	watermarkText = "Leviathan client V7.6",
 	watermarkServer = "sync.gg",
 })
 
 local function log(...)
-	print("[Oblivion]", ...)
+	print("[Leviathan]", ...)
 end
 
 local Combat = UI.Category("Combat", { icon = "swords" })

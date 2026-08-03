@@ -1,6 +1,6 @@
-local Oblivion = {}
-Oblivion.Flags = {}
-Oblivion.Version = "1.0.0"
+local Leviathan = {}
+Leviathan.Flags = {}
+Leviathan.Version = "1.0.0"
 
 local function getService(name)
 	local ok, svc = pcall(function()
@@ -155,8 +155,8 @@ local function remoteImage(url, filename)
 	return remoteImageCache[filename] or nil
 end
 
-local STAR_URL = "https://raw.githubusercontent.com/SyncUnofficial/Oblivion/main/assets/oblivion_star_v1.png"
-local STAR_FILE = "oblivion_star_v1c.png"
+local STAR_URL = "https://raw.githubusercontent.com/SyncUnofficial/Leviathan/main/assets/leviathan_star_v1.png"
+local STAR_FILE = "leviathan_star_v1c.png"
 local function applyStar(img)
 	local s = remoteImage(STAR_URL, STAR_FILE)
 	if s then
@@ -323,7 +323,7 @@ local function makeDraggable(handle, target, onGrab, canDrag, track)
 	if track then track(moveConn) end
 end
 
-local CONFIG_FOLDER = "Oblivion"
+local CONFIG_FOLDER = "Leviathan"
 local function canFile()
 	return type(writefile) == "function" and type(readfile) == "function" and type(isfile) == "function"
 end
@@ -356,17 +356,17 @@ local function keyName(keyCode)
 	return pretty[n] or n
 end
 
-function Oblivion.Window(opts)
+function Leviathan.Window(opts)
 	opts = opts or {}
 	local self = {}
-	local title = opts.title or "Oblivion"
+	local title = opts.title or "Leviathan"
 	if opts.accent then
 		Theme.Accent = opts.accent
 		Theme.AccentDim = dimAccent(opts.accent)
 	end
 
 	local screen = make("ScreenGui", {
-		Name = "Oblivion",
+		Name = "Leviathan",
 		ResetOnSpawn = false,
 		IgnoreGuiInset = true,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
@@ -987,7 +987,7 @@ function Oblivion.Window(opts)
 			if v == state then return end
 			state = v
 			paint()
-			if opts2.flag then Oblivion.Flags[opts2.flag] = state end
+			if opts2.flag then Leviathan.Flags[opts2.flag] = state end
 			if not silent and opts2.callback then
 				task.spawn(opts2.callback, state)
 			end
@@ -1000,7 +1000,7 @@ function Oblivion.Window(opts)
 		end)
 		hoverText(row, lbl, function() return state end)
 
-		if opts2.flag then Oblivion.Flags[opts2.flag] = state end
+		if opts2.flag then Leviathan.Flags[opts2.flag] = state end
 		bindFlag(opts2.flag, function(v) set(v, false) end, function() return state end)
 
 		return {
@@ -1087,7 +1087,7 @@ function Oblivion.Window(opts)
 			end
 			value = v
 			paint()
-			if opts2.flag then Oblivion.Flags[opts2.flag] = value end
+			if opts2.flag then Leviathan.Flags[opts2.flag] = value end
 			if not silent and opts2.callback then
 				task.spawn(opts2.callback, value)
 			end
@@ -1116,7 +1116,7 @@ function Oblivion.Window(opts)
 		end))
 
 		paint(false)
-		if opts2.flag then Oblivion.Flags[opts2.flag] = value end
+		if opts2.flag then Leviathan.Flags[opts2.flag] = value end
 		bindFlag(opts2.flag, function(v) set(v, false) end, function() return value end)
 
 		return {
@@ -1242,7 +1242,7 @@ function Oblivion.Window(opts)
 		end
 
 		local function push(silent)
-			if opts2.flag then Oblivion.Flags[opts2.flag] = { Min = lo, Max = hi } end
+			if opts2.flag then Leviathan.Flags[opts2.flag] = { Min = lo, Max = hi } end
 			if not silent and opts2.callback then
 				task.spawn(opts2.callback, lo, hi)
 			end
@@ -1288,7 +1288,7 @@ function Oblivion.Window(opts)
 		end))
 
 		paint(false)
-		if opts2.flag then Oblivion.Flags[opts2.flag] = { Min = lo, Max = hi } end
+		if opts2.flag then Leviathan.Flags[opts2.flag] = { Min = lo, Max = hi } end
 		bindFlag(opts2.flag, function(v)
 			if type(v) == "table" then set(v.Min or lo, v.Max or hi, false) end
 		end, function() return { Min = lo, Max = hi } end)
@@ -1415,7 +1415,7 @@ function Oblivion.Window(opts)
 		end
 
 		local function push(silent)
-			if opts2.flag then Oblivion.Flags[opts2.flag] = current() end
+			if opts2.flag then Leviathan.Flags[opts2.flag] = current() end
 			if not silent and opts2.callback then
 				task.spawn(opts2.callback, current())
 			end
@@ -1600,7 +1600,7 @@ function Oblivion.Window(opts)
 		end
 
 		local function push(silent)
-			if opts2.flag then Oblivion.Flags[opts2.flag] = color() end
+			if opts2.flag then Leviathan.Flags[opts2.flag] = color() end
 			if not silent and opts2.callback then
 				task.spawn(opts2.callback, color())
 			end
@@ -1719,7 +1719,7 @@ function Oblivion.Window(opts)
 				end
 				keybindListenCancel = nil
 				stopListening()
-				if opts2.flag then Oblivion.Flags[opts2.flag] = key and key.Name or "None" end
+				if opts2.flag then Leviathan.Flags[opts2.flag] = key and key.Name or "None" end
 				return
 			end
 			if processed or listening then return end
@@ -1742,10 +1742,10 @@ function Oblivion.Window(opts)
 		local function applyKey(kc)
 			key = kc
 			keyLbl.Text = keyName(key)
-			if opts2.flag then Oblivion.Flags[opts2.flag] = key and key.Name or "None" end
+			if opts2.flag then Leviathan.Flags[opts2.flag] = key and key.Name or "None" end
 		end
 
-		if opts2.flag then Oblivion.Flags[opts2.flag] = key and key.Name or "None" end
+		if opts2.flag then Leviathan.Flags[opts2.flag] = key and key.Name or "None" end
 		bindFlag(opts2.flag, function(v)
 			if type(v) == "string" and v ~= "None" then
 				local ok, kc = pcall(function() return Enum.KeyCode[v] end)
@@ -1826,7 +1826,7 @@ function Oblivion.Window(opts)
 		end)
 		input.FocusLost:Connect(function(enter)
 			tween(boxStroke, { Transparency = 0.25 }, 0.1)
-			if opts2.flag then Oblivion.Flags[opts2.flag] = input.Text end
+			if opts2.flag then Leviathan.Flags[opts2.flag] = input.Text end
 			if opts2.callback then
 				task.spawn(opts2.callback, input.Text, enter)
 			end
@@ -1834,13 +1834,13 @@ function Oblivion.Window(opts)
 
 		local function setText(t, silent)
 			input.Text = tostring(t == nil and "" or t)
-			if opts2.flag then Oblivion.Flags[opts2.flag] = input.Text end
+			if opts2.flag then Leviathan.Flags[opts2.flag] = input.Text end
 			if not silent and opts2.callback then
 				task.spawn(opts2.callback, input.Text, false)
 			end
 		end
 
-		if opts2.flag then Oblivion.Flags[opts2.flag] = input.Text end
+		if opts2.flag then Leviathan.Flags[opts2.flag] = input.Text end
 		bindFlag(opts2.flag, function(v)
 			setText(v, false)
 		end, function() return input.Text end)
@@ -2438,7 +2438,7 @@ function Oblivion.Window(opts)
 		cfgName = (cfgName == nil or cfgName == "") and "default" or tostring(cfgName)
 		ensureFolder()
 		local out = {}
-		for flag, v in pairs(Oblivion.Flags) do
+		for flag, v in pairs(Leviathan.Flags) do
 			out[flag] = encodeValue(v)
 		end
 		local ok = pcall(function()
@@ -2460,7 +2460,7 @@ function Oblivion.Window(opts)
 			if bindEntry then
 				pcall(bindEntry.set, decodeValue(v))
 			else
-				Oblivion.Flags[flag] = decodeValue(v)
+				Leviathan.Flags[flag] = decodeValue(v)
 			end
 		end
 		return true
@@ -2682,9 +2682,9 @@ function Oblivion.Window(opts)
 	})
 
 	self.Categories = categories
-	self.Flags = Oblivion.Flags
+	self.Flags = Leviathan.Flags
 	self.SetAccent = retintAccent
 	return self
 end
 
-return Oblivion
+return Leviathan
